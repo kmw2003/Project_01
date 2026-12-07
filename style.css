@@ -26,9 +26,12 @@ h1 {
     position: relative;
     display: grid;
     margin-top: 76px;
+    isolation: isolate;
 }
+
 #message {
     position: absolute;
+    z-index: 4;
     top: -58px;
     width: 100%;
     margin: 0;
@@ -39,6 +42,7 @@ h1 {
 
 #portrait {
     position: relative;
+    z-index: 1;
     grid-area: 1 / 1;
     align-self: start;
     display: block;
@@ -47,4 +51,39 @@ h1 {
     border: 0;
     background: transparent;
     cursor: pointer;
+}
+
+#portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#portrait:disabled {
+    cursor: default;
+}
+
+#portrait:enabled:hover img {
+    filter: drop-shadow(0 0 7px #ddd1ef);
+}
+
+#effect {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+    pointer-events: none;
 }
