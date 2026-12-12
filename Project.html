@@ -327,3 +327,54 @@
                 message.textContent =
                     "“" + greetings[greetingNumber] + "”";
             }
+            
+            // 철학자 사진 클릭
+            portrait.onclick = function () {
+                if (state != "idle") {
+                    return;
+                }
+
+                changeState("loading");
+
+                let loadingNumber = randomNumber(loadingMessages.length);
+                message.textContent = loadingMessages[loadingNumber];
+
+                let quoteNumber = randomNumber(quotes.length);
+                let answerNumber = randomNumber(answers.length);
+
+                setTimeout(function () {
+                    changeState("result");
+                    message.textContent = "";
+
+                    quote.textContent = "“" + quotes[quoteNumber][0] + "”";
+                    source.textContent = "- " + quotes[quoteNumber][1] + " (의역)";
+                    result.style.display = "block";
+
+                    setTimeout(function () {
+                        answer.textContent = "“" + answers[answerNumber] + "”";
+                        answerBox.style.display = "block";
+                        again.style.visibility = "visible";
+                        again.disabled = false;
+                    }, 600);
+
+                }, 2400);
+            };
+
+            // 다시 뽑기 버튼 클릭
+            again.onclick = function () {
+                if (state != "result" || again.disabled) {
+                    return;
+                }
+
+                reset();
+                portrait.focus();
+            };
+
+            createParticles();
+            reset();
+
+            if (image.naturalWidth == 0) {
+                message.textContent = "assets/philosopher.png 파일을 확인해 주세요.";
+                portrait.disabled = true;
+            }
+        };
