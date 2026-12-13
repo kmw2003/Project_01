@@ -378,3 +378,41 @@
                 portrait.disabled = true;
             }
         };
+    </script>
+</head>
+
+<body>
+    <main>
+        <h1>현자의 한마디</h1>
+
+        <div id="stage">
+            <p id="message" role="status"></p>
+
+            <div id="glow" aria-hidden="true"></div>
+            <div id="ring" aria-hidden="true"></div>
+            <div id="effect" aria-hidden="true"></div>
+
+            <button id="portrait" type="button">
+                <img src="assets/philosopher.png"
+                     width="1254"
+                     height="1254"
+                     alt="철학자">
+            </button>
+
+            <div id="result" class="reveal" aria-live="polite">
+                <p id="quote"></p>
+                <span id="source"></span>
+
+                <div id="answerBox" class="reveal">
+                    <p id="answer"></p>
+                    <small>현자의 답변</small>
+                </div>
+            </div>
+        </div>
+
+        <button id="again" type="button" disabled>
+            다시 뽑기
+        </button>
+    </main>
+</body>
+</html>
